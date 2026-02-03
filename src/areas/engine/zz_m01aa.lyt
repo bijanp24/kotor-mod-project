@@ -1,0 +1,21 @@
+# zz_m01aa.lyt
+# Engine Layer (MIT) -- Room layout for module zz_m01aa (The Derelict)
+#
+# Defines the spatial arrangement of rooms within the module.
+# Each room references an MDL model file and is placed at an XYZ position.
+#
+# Rooms:
+#   m01aa_01a -- Airlock (entry point, small room)
+#   m01aa_02a -- Cargo Bay (main area, larger room)
+#   m01aa_03a -- Hidden Chamber (secret room, accessed via locked door)
+#
+# Room models are placeholder names following KOTOR naming conventions.
+# Final MDL/MDX files will be created in Phase 6 (custom geometry) or
+# sourced from existing ship interior tilesets.
+
+filedependancy zz_m01aa
+roomcount 3
+  m01aa_01a 0.0 0.0 0.0
+  m01aa_02a 15.0 0.0 0.0
+  m01aa_03a 30.0 0.0 0.0
+doorhookcount 0

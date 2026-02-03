@@ -1,0 +1,301 @@
+{
+  "_comment": [
+    "zz_m01aa_git.json",
+    "Engine Layer (MIT) -- Placed instances reference for zz_m01aa (The Derelict)",
+    "",
+    "This JSON documents the intended contents of the binary .git (GFF) file.",
+    "The .git file stores every placed object instance in the module: creatures,",
+    "doors, placeables, triggers, waypoints, sounds, and store references.",
+    "",
+    "Use Holocron Toolset or K-GFF to create the actual .git from these values.",
+    "Coordinates below are approximate; adjust in-toolset after walkmesh is built."
+  ],
+
+  "structType": "GIT",
+  "fileVersion": "V3.2",
+
+  "waypointList": [
+    {
+      "tag": "zz_wp_entry",
+      "resRef": "zz_wp_entry",
+      "_comment": "Player spawn point in the airlock. Module entry position.",
+      "room": "m01aa_01a",
+      "position": { "x": 2.0, "y": 0.0, "z": 0.0 },
+      "bearing": 0.0
+    },
+    {
+      "tag": "zz_wp_exit",
+      "resRef": "zz_wp_exit",
+      "_comment": "Near the exit door in the airlock, facing back toward Ebon Hawk.",
+      "room": "m01aa_01a",
+      "position": { "x": 1.0, "y": 2.0, "z": 0.0 },
+      "bearing": 3.14159
+    },
+    {
+      "tag": "zz_wp_guardian",
+      "resRef": "zz_wp_guardian",
+      "_comment": "Guardian NPC spawn point in the cargo bay center.",
+      "room": "m01aa_02a",
+      "position": { "x": 19.0, "y": 0.0, "z": 0.0 },
+      "bearing": 3.14159
+    },
+    {
+      "tag": "zz_wp_pirate_01",
+      "resRef": "zz_wp_pirate_01",
+      "_comment": "Ambush pirate spawn 1 -- behind cargo containers, left side.",
+      "room": "m01aa_02a",
+      "position": { "x": 17.0, "y": 3.0, "z": 0.0 },
+      "bearing": 4.71239
+    },
+    {
+      "tag": "zz_wp_pirate_02",
+      "resRef": "zz_wp_pirate_02",
+      "_comment": "Ambush pirate spawn 2 -- behind cargo containers, right side.",
+      "room": "m01aa_02a",
+      "position": { "x": 17.0, "y": -3.0, "z": 0.0 },
+      "bearing": 1.5708
+    },
+    {
+      "tag": "zz_wp_pirate_03",
+      "resRef": "zz_wp_pirate_03",
+      "_comment": "Ambush pirate spawn 3 -- near the airlock-side entrance to cargo bay.",
+      "room": "m01aa_02a",
+      "position": { "x": 16.0, "y": 0.0, "z": 0.0 },
+      "bearing": 0.0
+    },
+    {
+      "tag": "zz_wp_merchant",
+      "resRef": "zz_wp_merchant",
+      "_comment": "Merchant interaction spot -- near guardian NPC in cargo bay.",
+      "room": "m01aa_02a",
+      "position": { "x": 20.0, "y": 2.0, "z": 0.0 },
+      "bearing": 3.14159
+    },
+    {
+      "tag": "zz_wp_hidden",
+      "resRef": "zz_wp_hidden",
+      "_comment": "Center of the hidden chamber -- target for cutscene camera.",
+      "room": "m01aa_03a",
+      "position": { "x": 33.0, "y": 0.0, "z": 0.0 },
+      "bearing": 3.14159
+    }
+  ],
+
+  "doorList": [
+    {
+      "tag": "zz_door_cargo",
+      "resRef": "zz_door_cargo",
+      "_comment": "Door connecting airlock to cargo bay. Unlocked, standard ship door.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use a ship interior door template (e.g., sw_door_yourMod or generic door)",
+      "room": "m01aa_01a",
+      "position": { "x": 7.0, "y": 0.0, "z": 0.0 },
+      "bearing": 0.0,
+      "locked": false,
+      "lockDC": 0,
+      "keyRequired": false,
+      "linkedTo": "",
+      "linkedToFlags": 0,
+      "scripts": {
+        "OnOpen": "",
+        "OnClose": "",
+        "OnClick": "",
+        "OnFailToOpen": ""
+      }
+    },
+    {
+      "tag": "zz_door_hidden",
+      "resRef": "zz_door_hidden",
+      "_comment": "Door from cargo bay to hidden chamber. Locked DC 25 -- opened via Security skill or computer terminal.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use a reinforced ship door template. Should look heavy/sealed.",
+      "room": "m01aa_02a",
+      "position": { "x": 25.0, "y": 0.0, "z": 0.0 },
+      "bearing": 0.0,
+      "locked": true,
+      "lockDC": 25,
+      "keyRequired": false,
+      "openLockDC": 25,
+      "scripts": {
+        "OnOpen": "",
+        "OnClose": "",
+        "OnClick": "",
+        "OnFailToOpen": ""
+      }
+    },
+    {
+      "tag": "zz_door_exit",
+      "resRef": "zz_door_exit",
+      "_comment": "Transition door in airlock -- returns player to Ebon Hawk module.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use an airlock/exterior door template.",
+      "room": "m01aa_01a",
+      "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
+      "bearing": 3.14159,
+      "locked": false,
+      "lockDC": 0,
+      "keyRequired": false,
+      "scripts": {
+        "OnOpen": "",
+        "OnClose": "",
+        "OnClick": "zz_sw_dera_exit",
+        "OnFailToOpen": ""
+      }
+    }
+  ],
+
+  "creatureList": [
+    {
+      "tag": "zz_sw_guardian",
+      "resRef": "zz_sw_guardian",
+      "_comment": "Guardian NPC in the cargo bay. Can be hostile or friendly depending on quest state. Also functions as merchant after peaceful resolution.",
+      "room": "m01aa_02a",
+      "position": { "x": 19.0, "y": 0.0, "z": 0.0 },
+      "bearing": 3.14159,
+      "scripts": {
+        "OnPerception": "zz_sw_guardian_ai",
+        "OnSpawn": "",
+        "OnDeath": "",
+        "OnDamaged": "",
+        "OnConversation": "",
+        "OnHeartbeat": ""
+      }
+    }
+  ],
+
+  "placeableList": [
+    {
+      "tag": "zz_plc_terminal",
+      "resRef": "zz_plc_terminal",
+      "_comment": "Computer terminal in the cargo bay. Allows player to unlock the hidden chamber door (alternative to Security check). Also may provide ship log entries / lore.",
+      "templateResRef": "plc_comppnl",
+      "_templateNote": "Use a standard computer panel placeable (plc_comppnl or similar).",
+      "room": "m01aa_02a",
+      "position": { "x": 22.0, "y": -2.0, "z": 0.0 },
+      "bearing": 1.5708,
+      "usable": true,
+      "scripts": {
+        "OnUsed": "zz_sw_computer",
+        "OnOpen": "",
+        "OnClose": "",
+        "OnDamaged": "",
+        "OnDeath": ""
+      }
+    },
+    {
+      "tag": "zz_plc_crate_01",
+      "resRef": "zz_plc_crate_01",
+      "_comment": "Loot container 1 in the hidden chamber. Contains combat supplies.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use a cargo crate placeable (plc_footlkr or plc_lgcontain).",
+      "room": "m01aa_03a",
+      "position": { "x": 31.0, "y": 2.0, "z": 0.0 },
+      "bearing": 0.0,
+      "usable": true,
+      "hasInventory": true,
+      "locked": false,
+      "scripts": {
+        "OnUsed": "",
+        "OnOpen": "",
+        "OnClose": "",
+        "OnDamaged": "",
+        "OnDeath": ""
+      }
+    },
+    {
+      "tag": "zz_plc_crate_02",
+      "resRef": "zz_plc_crate_02",
+      "_comment": "Loot container 2 in the hidden chamber. Contains upgrade components.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use a cargo crate placeable.",
+      "room": "m01aa_03a",
+      "position": { "x": 33.0, "y": 2.0, "z": 0.0 },
+      "bearing": 0.0,
+      "usable": true,
+      "hasInventory": true,
+      "locked": false,
+      "scripts": {
+        "OnUsed": "",
+        "OnOpen": "",
+        "OnClose": "",
+        "OnDamaged": "",
+        "OnDeath": ""
+      }
+    },
+    {
+      "tag": "zz_plc_crate_03",
+      "resRef": "zz_plc_crate_03",
+      "_comment": "Loot container 3 in the hidden chamber. Contains the special/unique item reward.",
+      "templateResRef": "yourTemplate",
+      "_templateNote": "Use a strongbox or special container placeable for the main reward.",
+      "room": "m01aa_03a",
+      "position": { "x": 35.0, "y": 0.0, "z": 0.0 },
+      "bearing": 1.5708,
+      "usable": true,
+      "hasInventory": true,
+      "locked": false,
+      "scripts": {
+        "OnUsed": "",
+        "OnOpen": "",
+        "OnClose": "",
+        "OnDamaged": "",
+        "OnDeath": ""
+      }
+    }
+  ],
+
+  "triggerList": [
+    {
+      "tag": "zz_trig_ambush",
+      "resRef": "zz_trig_ambush",
+      "_comment": "Trigger in the cargo bay that fires the pirate ambush encounter. Should span the center of the room so the player walks into it when approaching the guardian.",
+      "room": "m01aa_02a",
+      "geometry": {
+        "_comment": "Rectangular trigger region, approximately 6x6 meters centered on the cargo bay",
+        "vertices": [
+          { "x": 16.0, "y": -3.0, "z": 0.0 },
+          { "x": 22.0, "y": -3.0, "z": 0.0 },
+          { "x": 22.0, "y": 3.0, "z": 0.0 },
+          { "x": 16.0, "y": 3.0, "z": 0.0 }
+        ]
+      },
+      "scripts": {
+        "OnEnter": "zz_sw_pirate_ambush",
+        "OnExit": "",
+        "OnHeartbeat": ""
+      }
+    },
+    {
+      "tag": "zz_trig_entry",
+      "resRef": "zz_trig_entry",
+      "_comment": "Test trigger in the airlock. Fires zz_e_trig_hello for Phase 2 smoke testing. Remove or replace in final build.",
+      "room": "m01aa_01a",
+      "geometry": {
+        "_comment": "Small trigger near the player spawn point",
+        "vertices": [
+          { "x": 1.0, "y": -1.5, "z": 0.0 },
+          { "x": 4.0, "y": -1.5, "z": 0.0 },
+          { "x": 4.0, "y": 1.5, "z": 0.0 },
+          { "x": 1.0, "y": 1.5, "z": 0.0 }
+        ]
+      },
+      "scripts": {
+        "OnEnter": "zz_e_trig_hello",
+        "OnExit": "",
+        "OnHeartbeat": ""
+      }
+    }
+  ],
+
+  "storeList": [
+    {
+      "tag": "zz_sw_store_dera",
+      "resRef": "zz_sw_store_dera",
+      "_comment": "Merchant store inventory for the guardian NPC. Linked to zz_sw_guardian creature after peaceful resolution of the encounter. Stock should include ship repair parts, medical supplies, and a few unique items.",
+      "markUp": 100,
+      "markDown": 100,
+      "onOpenStore": "",
+      "_inventoryNote": "Inventory items defined in the .utm blueprint file. Populate with zz_sw_* and zz_e_* items."
+    }
+  ]
+}

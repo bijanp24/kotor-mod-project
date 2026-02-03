@@ -1,0 +1,50 @@
+{
+    "_comment": "Engine Layer (MIT) -- Pirate enemy stat block (rank and file)",
+    "_layer": "ENGINE",
+    "_resref": "zz_e_pirate_01",
+
+    "TemplateResRef": "zz_e_pirate_01",
+    "Tag": "zz_e_pirate_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Pirate Raider"
+    },
+
+    "Race": 6,
+    "_raceNote": "6 = Human",
+    "Appearance_Type": 135,
+    "_appearanceNote": "135 = Generic thug/bandit appearance. Check appearance.2da.",
+    "Gender": 0,
+    "FactionID": 1,
+    "_factionNote": "1 = Hostile",
+
+    "HitPoints": 35,
+    "CurrentHitPoints": 35,
+    "MaxHitPoints": 35,
+    "ForcePoints": 0,
+
+    "Str": 14,
+    "Dex": 14,
+    "Con": 12,
+    "Int": 8,
+    "Wis": 10,
+    "Cha": 8,
+
+    "NaturalAC": 0,
+
+    "ClassList": [
+        {
+            "Class": 6,
+            "_classNote": "6 = Soldier",
+            "ClassLevel": 4
+        }
+    ],
+
+    "EquipList": {
+        "RightHand": "g_w_vbrdblswd01",
+        "_rightHandNote": "Vibro double-blade (vanilla item)"
+    },
+
+    "ScriptOnDeath": "zz_e_pirate_death",
+    "_deathNote": "Checks if all pirates are dead to advance quest"
+}

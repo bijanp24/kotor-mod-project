@@ -1,0 +1,14 @@
+{
+    "_comment": "Content Layer (CONTENT-SW) -- Star Wars pirate identity",
+    "_layer": "CONTENT-SW",
+    "_engineEquivalent": "zz_e_pirate_01",
+
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Black Vulkar Raider"
+    },
+
+    "_swReferences": [
+        "Black Vulkar (SW gang name)"
+    ]
+}

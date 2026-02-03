@@ -1,0 +1,24 @@
+# zz_m01aa.vis
+# Engine Layer (MIT) -- Room visibility graph for module zz_m01aa (The Derelict)
+#
+# Defines which rooms are visible from each room. This controls rendering
+# optimization -- only rooms listed as visible from the player's current
+# room will be drawn. Each room always implicitly sees itself.
+#
+# Visibility logic:
+#   Airlock (m01aa_01a)  -> can see Cargo Bay through the connecting door
+#   Cargo Bay (m01aa_02a) -> can see Airlock and Hidden Chamber (doors on both sides)
+#   Hidden Chamber (m01aa_03a) -> can see Cargo Bay through the locked door
+
+room m01aa_01a
+  m01aa_01a
+  m01aa_02a
+
+room m01aa_02a
+  m01aa_02a
+  m01aa_01a
+  m01aa_03a
+
+room m01aa_03a
+  m01aa_03a
+  m01aa_02a

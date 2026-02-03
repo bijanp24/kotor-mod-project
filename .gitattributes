@@ -1,0 +1,16 @@
+*.utc filter=lfs diff=lfs merge=lfs -text
+*.utp filter=lfs diff=lfs merge=lfs -text
+*.are filter=lfs diff=lfs merge=lfs -text
+*.rim filter=lfs diff=lfs merge=lfs -text
+*.uti filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.mdl filter=lfs diff=lfs merge=lfs -text
+*.ncs filter=lfs diff=lfs merge=lfs -text
+*.utm filter=lfs diff=lfs merge=lfs -text
+*.git filter=lfs diff=lfs merge=lfs -text
+*.ifo filter=lfs diff=lfs merge=lfs -text
+*.mod filter=lfs diff=lfs merge=lfs -text
+*.mdx filter=lfs diff=lfs merge=lfs -text
+*.wok filter=lfs diff=lfs merge=lfs -text
+*.erf filter=lfs diff=lfs merge=lfs -text
+*.dlg filter=lfs diff=lfs merge=lfs -text

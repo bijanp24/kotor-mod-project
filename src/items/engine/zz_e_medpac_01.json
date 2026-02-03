@@ -1,0 +1,28 @@
+{
+    "_comment": "Engine Layer (MIT) -- Generic advanced healing item",
+    "_resref": "zz_e_medpac_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_medpac_01",
+    "Tag": "zz_e_medpac_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Military-Grade Medpac"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "A high-quality medical kit from a military supply cache. Contains advanced coagulants and tissue regeneration compounds."
+    },
+    "BaseItem": 49,
+    "_baseItemNote": "49 = Medpac type",
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 150,
+    "MaxCharges": 1,
+    "Charges": 1,
+    "StackSize": 1,
+    "Plot": 0,
+
+    "_note": "Heals more than standard medpac. Stack multiple in inventory.",
+    "_testCommand": "giveitem zz_e_medpac_01"
+}

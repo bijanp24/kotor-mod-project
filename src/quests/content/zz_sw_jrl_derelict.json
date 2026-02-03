@@ -1,0 +1,44 @@
+{
+    "_comment": "Content Layer (CONTENT-SW) -- Journal entries for The Derelict quest",
+    "_layer": "CONTENT-SW",
+    "_questTag": "zz_quest_derelict",
+
+    "questName": "The Derelict",
+    "questPriority": 1,
+    "_priorityNote": "1 = Active quest, shows in journal",
+
+    "entries": [
+        {
+            "entryID": 10,
+            "text": "I've boarded a derelict Republic frigate drifting through space. The ship's emergency systems are still active -- dim lighting flickers through the corridors, and I can hear the distant hum of backup generators. Something must still be drawing power aboard this wreck.",
+            "endEntry": false
+        },
+        {
+            "entryID": 20,
+            "text": "The ship isn't as abandoned as I thought. A military-grade war droid -- designation TX-7 -- guards the cargo hold. It claims to be following its last standing orders from the Republic Navy, protecting the frigate's supplies. It seems willing to negotiate, but it's heavily armed and I shouldn't push my luck without good reason.",
+            "endEntry": false
+        },
+        {
+            "entryID": 30,
+            "text": "I've gained access to the cargo hold. The supplies here are genuine military surplus -- weapons, armor, and medical supplies that have been sealed since the Mandalorian Wars. The guardian droid mentioned something about a secured compartment deeper in the ship that requires special clearance.",
+            "endEntry": false
+        },
+        {
+            "entryID": 40,
+            "text": "Pirates! A crew of armed scavengers has boarded the derelict, likely tracking the same emergency beacon I followed. They don't look interested in negotiating. I'll have to fight my way through them to secure the ship.",
+            "endEntry": false
+        },
+        {
+            "entryID": 50,
+            "text": "The derelict is secure. The pirates have been dealt with, and I've recovered everything of value from the ship. Whatever story this old Republic frigate had to tell, it's told it. Time to move on.",
+            "endEntry": true
+        }
+    ],
+
+    "_swReferences": [
+        "Republic (faction)",
+        "Republic Navy (organization)",
+        "Mandalorian Wars (event)",
+        "war droid designation TX-7 (SW military naming)"
+    ]
+}

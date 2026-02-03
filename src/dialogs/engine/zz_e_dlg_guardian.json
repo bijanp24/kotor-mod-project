@@ -1,0 +1,219 @@
+{
+    "_comment": "Engine Layer (MIT) -- Dialog tree structure for the guardian NPC",
+    "_comment2": "This defines the branching logic; actual text is in the content layer",
+    "_layer": "ENGINE",
+    "_resref": "zz_sw_dlg_guard",
+
+    "description": "30-50 node dialog tree with friendly/suspicious/hostile approach paths",
+
+    "nodes": {
+        "entry_0": {
+            "type": "NPC",
+            "text_key": "guardian_greeting",
+            "script_action": "zz_e_act_quest_adv",
+            "_actionNote": "Advance quest to state 20 (met guardian)",
+            "replies": ["reply_0_friendly", "reply_0_threaten", "reply_0_persuade", "reply_0_trade"]
+        },
+
+        "reply_0_friendly": {
+            "type": "PC",
+            "text_key": "pc_friendly_intro",
+            "condition": null,
+            "entries": ["entry_1_friendly"]
+        },
+        "reply_0_threaten": {
+            "type": "PC",
+            "text_key": "pc_threaten",
+            "condition": null,
+            "entries": ["entry_1_threaten"]
+        },
+        "reply_0_persuade": {
+            "type": "PC",
+            "text_key": "pc_persuade_attempt",
+            "condition": "zz_e_cond_persuade8",
+            "_conditionNote": "Requires Persuade >= 8",
+            "entries": ["entry_1_persuade_success"]
+        },
+        "reply_0_trade": {
+            "type": "PC",
+            "text_key": "pc_offer_trade",
+            "condition": null,
+            "entries": ["entry_1_trade"]
+        },
+
+        "entry_1_friendly": {
+            "type": "NPC",
+            "text_key": "guardian_explains_mission",
+            "replies": ["reply_1_ask_cargo", "reply_1_ask_history", "reply_1_offer_help"]
+        },
+        "entry_1_threaten": {
+            "type": "NPC",
+            "text_key": "guardian_warns_hostile",
+            "replies": ["reply_1_back_down", "reply_1_attack"]
+        },
+        "entry_1_persuade_success": {
+            "type": "NPC",
+            "text_key": "guardian_persuaded",
+            "script_action": "zz_e_act_quest30",
+            "_actionNote": "Set quest to 30, open cargo access",
+            "replies": ["reply_persuade_thanks", "reply_persuade_ask_more"]
+        },
+        "entry_1_trade": {
+            "type": "NPC",
+            "text_key": "guardian_trade_terms",
+            "replies": ["reply_trade_accept", "reply_trade_haggle", "reply_trade_refuse"]
+        },
+
+        "reply_1_ask_cargo": {
+            "type": "PC",
+            "text_key": "pc_ask_about_cargo",
+            "entries": ["entry_2_cargo_info"]
+        },
+        "reply_1_ask_history": {
+            "type": "PC",
+            "text_key": "pc_ask_ship_history",
+            "entries": ["entry_2_ship_history"]
+        },
+        "reply_1_offer_help": {
+            "type": "PC",
+            "text_key": "pc_offer_help",
+            "entries": ["entry_2_help_response"]
+        },
+
+        "reply_1_back_down": {
+            "type": "PC",
+            "text_key": "pc_back_down",
+            "entries": ["entry_0"]
+        },
+        "reply_1_attack": {
+            "type": "PC",
+            "text_key": "pc_attack_guardian",
+            "script_action": "zz_e_act_hostile",
+            "_actionNote": "Guardian turns hostile, combat begins",
+            "entries": []
+        },
+
+        "entry_2_cargo_info": {
+            "type": "NPC",
+            "text_key": "guardian_cargo_details",
+            "replies": ["reply_trade_accept", "reply_0_persuade", "reply_2_leave"]
+        },
+        "entry_2_ship_history": {
+            "type": "NPC",
+            "text_key": "guardian_ship_history",
+            "replies": ["reply_1_ask_cargo", "reply_2_leave"]
+        },
+        "entry_2_help_response": {
+            "type": "NPC",
+            "text_key": "guardian_accepts_help",
+            "replies": ["reply_help_agree", "reply_2_leave"]
+        },
+
+        "reply_trade_accept": {
+            "type": "PC",
+            "text_key": "pc_accept_trade",
+            "condition": "zz_e_cond_credits500",
+            "_conditionNote": "Requires 500 credits",
+            "script_action": "zz_e_act_trade",
+            "_actionNote": "Take 500 credits, set quest to 30, open merchant",
+            "entries": ["entry_trade_done"]
+        },
+        "reply_trade_haggle": {
+            "type": "PC",
+            "text_key": "pc_haggle_price",
+            "condition": "zz_e_cond_persuade5",
+            "_conditionNote": "Requires Persuade >= 5",
+            "entries": ["entry_trade_haggled"]
+        },
+        "reply_trade_refuse": {
+            "type": "PC",
+            "text_key": "pc_refuse_trade",
+            "entries": ["entry_0"]
+        },
+
+        "entry_trade_done": {
+            "type": "NPC",
+            "text_key": "guardian_trade_complete",
+            "script_action": "zz_e_act_openstore",
+            "replies": ["reply_browse_store", "reply_2_leave"]
+        },
+        "entry_trade_haggled": {
+            "type": "NPC",
+            "text_key": "guardian_haggle_response",
+            "replies": ["reply_trade_accept_haggled", "reply_trade_refuse"]
+        },
+
+        "reply_trade_accept_haggled": {
+            "type": "PC",
+            "text_key": "pc_accept_haggled",
+            "condition": "zz_e_cond_credits300",
+            "_conditionNote": "Requires 300 credits (haggled price)",
+            "script_action": "zz_e_act_trade_discount",
+            "entries": ["entry_trade_done"]
+        },
+
+        "reply_browse_store": {
+            "type": "PC",
+            "text_key": "pc_browse_goods",
+            "script_action": "zz_e_act_openstore",
+            "entries": []
+        },
+
+        "reply_persuade_thanks": {
+            "type": "PC",
+            "text_key": "pc_thanks_after_persuade",
+            "entries": ["entry_trade_done"]
+        },
+        "reply_persuade_ask_more": {
+            "type": "PC",
+            "text_key": "pc_ask_hidden_room",
+            "entries": ["entry_hidden_room_hint"]
+        },
+
+        "entry_hidden_room_hint": {
+            "type": "NPC",
+            "text_key": "guardian_hidden_room_hint",
+            "_note": "Hints at the hidden chamber and how to access it",
+            "replies": ["reply_2_leave"]
+        },
+
+        "reply_help_agree": {
+            "type": "PC",
+            "text_key": "pc_agree_to_help",
+            "script_action": "zz_e_act_quest30",
+            "_actionNote": "Light side path: help the guardian, get access as reward",
+            "entries": ["entry_help_reward"]
+        },
+
+        "entry_help_reward": {
+            "type": "NPC",
+            "text_key": "guardian_rewards_help",
+            "script_action": "zz_e_act_give_keycard",
+            "_actionNote": "Gives player the security bypass keycard",
+            "replies": ["reply_browse_store", "reply_2_leave"]
+        },
+
+        "reply_2_leave": {
+            "type": "PC",
+            "text_key": "pc_leave_conversation",
+            "entries": []
+        }
+    },
+
+    "conditionalScripts": {
+        "zz_e_cond_persuade5": "Persuade skill >= 5",
+        "zz_e_cond_persuade8": "Persuade skill >= 8",
+        "zz_e_cond_credits300": "Player has >= 300 credits",
+        "zz_e_cond_credits500": "Player has >= 500 credits"
+    },
+
+    "actionScripts": {
+        "zz_e_act_quest_adv": "Advance quest state",
+        "zz_e_act_quest30": "Set quest to state 30",
+        "zz_e_act_hostile": "Make NPC hostile",
+        "zz_e_act_openstore": "Open merchant store",
+        "zz_e_act_trade": "Take 500 credits, advance quest",
+        "zz_e_act_trade_discount": "Take 300 credits (haggled), advance quest",
+        "zz_e_act_give_keycard": "Give zz_e_keycard_01 to player"
+    }
+}

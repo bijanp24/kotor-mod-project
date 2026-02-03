@@ -1,0 +1,83 @@
+{
+  "_comment": [
+    "zz_m01aa_are.json",
+    "Engine Layer (MIT) -- Area properties reference for zz_m01aa (The Derelict)",
+    "",
+    "This JSON documents the intended values for the binary .are (GFF) file.",
+    "Use Holocron Toolset or K-GFF to create the actual .are from these values.",
+    "The .are controls area-wide visual properties: lighting, fog, and ambient sound.",
+    "",
+    "Design intent: A derelict frigate drifting in space. Dark, eerie atmosphere",
+    "with minimal lighting, heavy fog obscuring far walls, and silence broken",
+    "only by distant metallic creaks."
+  ],
+
+  "structType": "ARE",
+  "fileVersion": "V3.2",
+
+  "areaProperties": {
+    "Tag": "zz_m01aa",
+    "Name": {
+      "_comment": "In final build, this will be a TLK StrRef. For now, inline string.",
+      "value": "Derelict Frigate"
+    },
+
+    "ambientColor": {
+      "_comment": "Dark blue-grey -- simulates emergency lighting / vacuum-cold hull",
+      "R": 40,
+      "G": 50,
+      "B": 65
+    },
+
+    "dynamicLighting": {
+      "_comment": "Dim dynamic light intensity -- most illumination comes from player lightsource or placed lights",
+      "intensity": 0.3,
+      "R": 50,
+      "G": 55,
+      "B": 70
+    },
+
+    "fog": {
+      "enabled": true,
+      "_comment": "Dark grey fog -- obscures distant walls, creates claustrophobic atmosphere",
+      "color": {
+        "R": 25,
+        "G": 25,
+        "B": 30
+      },
+      "nearDistance": 10.0,
+      "farDistance": 40.0
+    },
+
+    "ambientSound": {
+      "_comment": "No ambient music. Eerie silence with optional distant ship-creak sound.",
+      "musicDay": -1,
+      "musicNight": -1,
+      "musicBattle": -1,
+      "ambientSndDay": -1,
+      "ambientSndNight": -1,
+      "ambientSndDayVol": 0,
+      "ambientSndNightVol": 0
+    },
+
+    "scripts": {
+      "OnEnter": "zz_sw_enter_dera",
+      "OnExit": "",
+      "OnHeartbeat": "",
+      "OnUserDefined": ""
+    },
+
+    "windPower": 0,
+    "chanceLightning": 0,
+    "chanceRain": 0,
+    "chanceSnow": 0,
+    "isNight": true,
+    "disableTransit": true,
+
+    "rooms": [
+      "m01aa_01a",
+      "m01aa_02a",
+      "m01aa_03a"
+    ]
+  }
+}

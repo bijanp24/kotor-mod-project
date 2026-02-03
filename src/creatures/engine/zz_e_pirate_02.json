@@ -1,0 +1,48 @@
+{
+    "_comment": "Engine Layer (MIT) -- Pirate leader stat block (tougher than rank and file)",
+    "_layer": "ENGINE",
+    "_resref": "zz_e_pirate_02",
+
+    "TemplateResRef": "zz_e_pirate_02",
+    "Tag": "zz_e_pirate_02",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Pirate Captain"
+    },
+
+    "Race": 6,
+    "Appearance_Type": 91,
+    "_appearanceNote": "91 = Tougher NPC appearance. Check appearance.2da.",
+    "Gender": 0,
+    "FactionID": 1,
+
+    "HitPoints": 60,
+    "CurrentHitPoints": 60,
+    "MaxHitPoints": 60,
+    "ForcePoints": 0,
+
+    "Str": 16,
+    "Dex": 16,
+    "Con": 14,
+    "Int": 10,
+    "Wis": 10,
+    "Cha": 12,
+
+    "NaturalAC": 2,
+
+    "ClassList": [
+        {
+            "Class": 6,
+            "ClassLevel": 6
+        }
+    ],
+
+    "EquipList": {
+        "RightHand": "g_w_blstrpstl01",
+        "_rightHandNote": "Blaster pistol (vanilla item)",
+        "Armor": "g_a_class6001",
+        "_armorNote": "Medium armor (vanilla item)"
+    },
+
+    "ScriptOnDeath": "zz_e_pirate_death"
+}

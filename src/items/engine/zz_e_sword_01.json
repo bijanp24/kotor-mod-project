@@ -1,0 +1,66 @@
+{
+    "_comment": "Engine Layer (MIT) -- Generic melee weapon blueprint",
+    "_comment2": "Use K-GFF or Holocron Toolset to create the actual .uti from these values",
+    "_resref": "zz_e_sword_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_sword_01",
+    "Tag": "zz_e_sword_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Reinforced Dueling Blade"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "A well-balanced blade with a reinforced core. The hilt is wrapped in synthetic grip material, and the edge holds a monomolecular sharpness through embedded micro-field emitters."
+    },
+    "BaseItem": 1,
+    "_baseItemNote": "1 = Long Sword in baseitems.2da",
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 800,
+    "AddCost": 0,
+    "MaxCharges": 0,
+    "Charges": 0,
+    "StackSize": 1,
+    "Plot": 0,
+    "Stolen": 0,
+    "BodyVariation": 0,
+
+    "PropertiesList": [
+        {
+            "PropertyName": 33,
+            "_propertyNote": "33 = Attack Modifier",
+            "Subtype": 0,
+            "CostTable": 2,
+            "CostValue": 2,
+            "_costValueNote": "2 = +2 Attack Bonus",
+            "Param1": 255,
+            "Param1Value": 0
+        },
+        {
+            "PropertyName": 12,
+            "_propertyNote": "12 = Damage Bonus",
+            "Subtype": 0,
+            "_subtypeNote": "0 = base damage type",
+            "CostTable": 4,
+            "CostValue": 3,
+            "_costValueNote": "3 = +1-4 bonus damage",
+            "Param1": 255,
+            "Param1Value": 0
+        },
+        {
+            "PropertyName": 39,
+            "_propertyNote": "39 = Enhancement Bonus (to-hit and damage)",
+            "Subtype": 0,
+            "CostTable": 2,
+            "CostValue": 1,
+            "_costValueNote": "1 = +1 Enhancement",
+            "Param1": 255,
+            "Param1Value": 0
+        }
+    ],
+
+    "_testCommand": "giveitem zz_e_sword_01",
+    "_expectedResult": "Long sword with +2 attack, +1-4 damage, +1 enhancement in inventory"
+}

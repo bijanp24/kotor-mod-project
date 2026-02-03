@@ -1,0 +1,157 @@
+{
+  "_comment": [
+    "zz_m01aa_door_inject.json",
+    "Content Layer (CONTENT-SW) -- TSLPatcher door injection config documentation",
+    "",
+    "Describes how to inject a transition door/placeable into the Ebon Hawk module",
+    "(ebo_m12aa) so the player can travel to the derelict module (zz_m01aa).",
+    "",
+    "This file is a REFERENCE DOCUMENT for building the TSLPatcher changes.ini.",
+    "It is NOT directly consumed by TSLPatcher. Use it as a specification when",
+    "writing the [GFFList] and [2DAList] sections in changes.ini.",
+    "",
+    "The actual injection involves modifying the Ebon Hawk's .git file to add",
+    "a new door instance, and ensuring the transition script is in Override.",
+    "",
+    "See also: dist/tslpatchdata/changes.ini for the existing TSLPatcher config",
+    "which already references zz_plc_ebow_term as the injection point."
+  ],
+
+  "targetModule": {
+    "moduleResRef": "ebo_m12aa",
+    "_comment": "Ebon Hawk interior. This is a vanilla KOTOR 1 module.",
+    "moduleFile": "ebo_m12aa_s.rim",
+    "gitFile": "ebo_m12aa.git",
+    "_patchMethod": "TSLPatcher GFF merge -- add a new entry to the PlaceableList (or DoorList) in the .git file. The existing changes.ini already has a [GFFList] section stub for this."
+  },
+
+  "injectionApproach": {
+    "_comment": "Two approaches are viable. Approach A (placeable terminal) is already referenced in the existing changes.ini. Approach B (door) is an alternative.",
+
+    "approachA_placeable": {
+      "_comment": "Add a computer terminal placeable to the Ebon Hawk. When the player uses it, they are warped to the derelict. This is less intrusive than adding a door and blends with the existing Ebon Hawk interior.",
+      "tag": "zz_plc_ebow_term",
+      "resRef": "zz_plc_ebow_term",
+      "templateResRef": "zz_plc_ebow_term",
+      "_templateNote": "Create a .utp (placeable blueprint) with this ResRef. Use a computer terminal appearance (e.g., plc_comppnl appearance). The .utp should set OnUsed = zz_e_trans_dera. Place in tslpatchdata for Override copy.",
+      "targetGFFList": "PlaceableList",
+      "appearance": "plc_comppnl",
+      "_appearanceNote": "Standard computer panel appearance. Alternatively use plc_comptrm for a freestanding terminal."
+    },
+
+    "approachB_door": {
+      "_comment": "Alternative: add a transition door to the Ebon Hawk. More visible but requires a door blueprint (.utd).",
+      "tag": "zz_door_derelict",
+      "resRef": "zz_door_derelict",
+      "templateResRef": "zz_door_derelict",
+      "_templateNote": "Create a .utd (door blueprint). Use a generic ship door appearance.",
+      "targetGFFList": "DoorList"
+    }
+  },
+
+  "recommendedPosition": {
+    "_comment": "Near the Ebon Hawk loading ramp (the main entry/exit area). The ramp area has available floor space at approximately these coordinates in ebo_m12aa. Adjust after testing in-game.",
+    "primary": {
+      "_comment": "Near the loading ramp -- suggests 'docked ship' outside the airlock.",
+      "x": -2.0,
+      "y": 40.0,
+      "z": 0.0,
+      "bearing": 0.0
+    },
+    "alternate": {
+      "_comment": "Near the galaxy map / cockpit corridor. Good for a console that 'hails' the derelict.",
+      "x": 12.0,
+      "y": 5.0,
+      "z": 0.0,
+      "bearing": 1.5708
+    }
+  },
+
+  "scripts": {
+    "OnUsed_or_OnClick": "zz_e_trans_dera",
+    "_comment": "Engine-layer transition script. Calls StartNewModule('zz_m01aa', 'zz_wp_entry'). Compiled .ncs must be in Override.",
+    "OnOpen": "",
+    "OnClose": "",
+    "OnFailToOpen": ""
+  },
+
+  "locked": false,
+  "lockDC": 0,
+  "keyRequired": false,
+  "conversation": "",
+  "_conversationNote": "No dialog needed. The terminal/door simply triggers a module transition on use/click.",
+
+  "tslpatcherChangesIniIntegration": {
+    "_comment": "The existing changes.ini already has stubs for this injection. Below are the specific additions needed.",
+
+    "installListAdditions": [
+      {
+        "file": "zz_plc_ebow_term.utp",
+        "destination": "Override",
+        "_comment": "Placeable blueprint for the Ebon Hawk transition terminal. Must be created with Holocron Toolset or K-GFF."
+      }
+    ],
+
+    "gffListDetail": {
+      "_comment": "Detailed GFF merge specification for TSLPatcher changes.ini [GFFList] section.",
+      "targetArchive": "ebo_m12aa_s.rim",
+      "targetFile": "ebo_m12aa.git",
+      "operation": "AddField",
+      "listPath": "/PlaceableList",
+      "action": "Add new struct entry to end of PlaceableList",
+      "fields": {
+        "TemplateResRef": {
+          "type": "ResRef",
+          "value": "zz_plc_ebow_term"
+        },
+        "Tag": {
+          "type": "CExoString",
+          "value": "zz_plc_ebow_term"
+        },
+        "XPosition": {
+          "type": "FLOAT",
+          "value": -2.0
+        },
+        "YPosition": {
+          "type": "FLOAT",
+          "value": 40.0
+        },
+        "ZPosition": {
+          "type": "FLOAT",
+          "value": 0.0
+        },
+        "Bearing": {
+          "type": "FLOAT",
+          "value": 0.0
+        }
+      }
+    },
+
+    "tlkEntries": [
+      {
+        "token": "zz_str_ebow_terminal",
+        "text": "Docking Port Console - Derelict Frigate",
+        "_comment": "Display name for the Ebon Hawk terminal that leads to the derelict."
+      }
+    ]
+  },
+
+  "prerequisites": {
+    "_comment": "Files that must exist before this injection can work.",
+    "compiledScripts": [
+      "zz_e_trans_dera.ncs",
+      "zz_sw_dera_exit.ncs"
+    ],
+    "moduleArchive": "zz_m01aa.mod",
+    "placeableBlueprint": "zz_plc_ebow_term.utp",
+    "returnWaypoint": {
+      "_comment": "A return waypoint 'ebo_wp_return' must exist in the Ebon Hawk module for zz_sw_dera_exit.nss to work. If it does not already exist in vanilla ebo_m12aa, it must also be injected via TSLPatcher GFF merge into the WaypointList.",
+      "tag": "ebo_wp_return",
+      "suggestedPosition": {
+        "x": -1.0,
+        "y": 39.0,
+        "z": 0.0
+      }
+    }
+  }
+}

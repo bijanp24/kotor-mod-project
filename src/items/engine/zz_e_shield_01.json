@@ -1,0 +1,39 @@
+{
+    "_comment": "Engine Layer (MIT) -- Generic energy shield",
+    "_resref": "zz_e_shield_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_shield_01",
+    "Tag": "zz_e_shield_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Prototype Deflector Unit"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "An experimental personal shield generator found in the wreck's engineering bay. Absorbs moderate energy damage before depleting."
+    },
+    "BaseItem": 42,
+    "_baseItemNote": "42 = Energy Shield in baseitems.2da",
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 600,
+    "MaxCharges": 5,
+    "Charges": 5,
+    "StackSize": 1,
+    "Plot": 0,
+
+    "PropertiesList": [
+        {
+            "PropertyName": 15,
+            "_propertyNote": "15 = Damage Resistance",
+            "Subtype": 3,
+            "_subtypeNote": "3 = Energy",
+            "CostTable": 2,
+            "CostValue": 10,
+            "_costValueNote": "Absorbs 10 points per hit, 50 total"
+        }
+    ],
+
+    "_testCommand": "giveitem zz_e_shield_01"
+}

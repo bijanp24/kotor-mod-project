@@ -1,0 +1,20 @@
+{
+    "_comment": "Content Layer (CONTENT-SW) -- Star Wars guardian NPC identity",
+    "_layer": "CONTENT-SW",
+    "_engineEquivalent": "zz_e_guardian",
+
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Guardian Unit TX-7"
+    },
+    "Description": "A Republic Navy war droid, still following its last standing orders to protect the ship's cargo.",
+
+    "Conversation": "zz_sw_dlg_guard",
+    "ScriptOnNotice": "zz_sw_guardian_ai",
+
+    "_swReferences": [
+        "Republic Navy (organization)",
+        "TX-7 (SW military designation style)",
+        "war droid (SW technology)"
+    ]
+}

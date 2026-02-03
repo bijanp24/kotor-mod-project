@@ -1,0 +1,57 @@
+{
+    "_comment": "Replacement IP Layer (MIT) -- Non-SW dialog text for guardian NPC",
+    "_layer": "CONTENT-XX",
+    "_replaces": "zz_sw_dlg_guardian_text.json",
+    "_engineRef": "zz_e_dlg_guardian.json",
+
+    "texts": {
+        "guardian_greeting": "Halt. I am unit PV-7, assigned to guard this vessel's cargo by order of the Compact Fleet. State your purpose aboard the Perseverance, or I will engage defensive protocols.",
+
+        "guardian_explains_mission": "This vessel is the Perseverance, a supply ship disabled during the Consolidation Wars. I was activated when the primary crew evacuated, tasked with protecting the remaining cargo until a retrieval team arrived. That was... a considerable time ago. My chronometer indicates significant temporal displacement.",
+
+        "guardian_warns_hostile": "Warning: hostile intent detected. My defensive protocols are fully operational, and this vessel's armory was well-stocked. I advise reconsidering your approach. I have neutralized numerous unauthorized boarding parties over the cycles.",
+
+        "guardian_persuaded": "Your argument is... logically sound. Standing orders do include provisions for allied personnel requisitioning supplies in emergency situations. I will grant you provisional access to the cargo manifests. Consider yourself temporarily authorized.",
+
+        "guardian_trade_terms": "I am authorized to facilitate supply exchanges with allied personnel. Standard rate is 500 credits for cargo access clearance. This covers administrative processing and partial cargo restoration fees. These terms are non-negotiable... unless you have compelling arguments otherwise.",
+
+        "guardian_cargo_details": "The cargo consists of standard military surplus: personal weapons, armor plating, field medical supplies, and several crates of specialized equipment. Most items have been in sealed storage since the evacuation. Their condition should be acceptable, given the preservation environment.",
+
+        "guardian_ship_history": "The Perseverance was part of a Compact supply convoy intercepted by Iron Band raiders near the Anchor Lane. The crew evacuated when the drift engine was crippled, and the ship has been drifting since. I have maintained minimal systems and repelled four boarding attempts in the intervening period.",
+
+        "guardian_accepts_help": "My sensor arrays have detected intermittent signals consistent with Syndicate scanning frequencies. If you could reinforce the ship's defenses -- or simply remain aboard as additional deterrent -- I would be willing to grant full cargo access as compensation.",
+
+        "guardian_trade_complete": "Transaction complete. Cargo access clearance granted. You may browse the available inventory. I have curated the most serviceable items. Some equipment deeper in the ship may require additional clearance.",
+
+        "guardian_haggle_response": "Your negotiation subroutine is... effective. I can authorize a reduced rate of 300 credits, but this represents the absolute minimum. Supply chain integrity must be maintained.",
+
+        "guardian_hidden_room_hint": "There is a sealed compartment in the aft section. It was locked under command-level security protocols that exceed my authorization. A sufficiently skilled technician might bypass the lock directly, or the ship's computer terminal may still have override capabilities.",
+
+        "guardian_rewards_help": "Your assistance is appreciated and noted in the ship's log. As promised, here is a security bypass card that will grant you access to the restricted areas. Additionally, you are welcome to browse our remaining supplies.",
+
+        "pc_friendly_intro": "I come in peace. I picked up your distress beacon and came to investigate.",
+        "pc_threaten": "Stand aside, machine. I'm taking whatever I want from this ship.",
+        "pc_persuade_attempt": "[Persuade] I'm an authorized Compact agent on a supply run. Check your records.",
+        "pc_offer_trade": "I'd like to negotiate for access to your cargo stores.",
+
+        "pc_ask_about_cargo": "What kind of cargo are you guarding?",
+        "pc_ask_ship_history": "What happened to this ship? How long have you been here?",
+        "pc_offer_help": "It sounds like you could use some help defending this place.",
+        "pc_back_down": "Easy there. Let's start over.",
+        "pc_attack_guardian": "[Attack] I don't have time for this. Prepare to be scrapped.",
+
+        "pc_accept_trade": "[Pay 500 credits] Here's your payment. Let me see the goods.",
+        "pc_haggle_price": "[Persuade] 500 credits is steep for surplus gear that's been sitting here for years.",
+        "pc_refuse_trade": "That's too rich for me right now. Let me think about it.",
+        "pc_accept_haggled": "[Pay 300 credits] 300 credits it is. Show me what you've got.",
+
+        "pc_thanks_after_persuade": "Thank you. Now, about those supplies...",
+        "pc_ask_hidden_room": "Is there anything else on this ship worth finding?",
+        "pc_browse_goods": "Let me see what you have for sale.",
+
+        "pc_agree_to_help": "I'll help you protect the ship. What do you need?",
+        "pc_leave_conversation": "I'll be going now."
+    },
+
+    "_swReferences": "NONE -- all references use Drift setting terminology"
+}

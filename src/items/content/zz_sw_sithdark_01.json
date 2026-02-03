@@ -1,0 +1,62 @@
+{
+    "_comment": "Content Layer (CONTENT-SW) -- Star Wars themed melee weapon",
+    "_comment2": "Same stats as zz_e_sword_01 but with SW lore name and description",
+    "_resref": "zz_sw_sithdark_01",
+    "_layer": "CONTENT-SW",
+    "_engineEquivalent": "zz_e_sword_01",
+
+    "TemplateResRef": "zz_sw_sithdark_01",
+    "Tag": "zz_sw_sithdark_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Sith Warmaster's Edge"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "This fearsome blade was carried by a Sith Warmaster during the Mandalorian Wars. Dark side energy saturates the cortosis-weave edge, and the hilt bears the marks of a dozen conquered worlds. It hums with a low, unsettling resonance."
+    },
+    "BaseItem": 1,
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 800,
+    "AddCost": 0,
+    "MaxCharges": 0,
+    "Charges": 0,
+    "StackSize": 1,
+    "Plot": 0,
+
+    "PropertiesList": [
+        {
+            "PropertyName": 33,
+            "Subtype": 0,
+            "CostTable": 2,
+            "CostValue": 2,
+            "Param1": 255,
+            "Param1Value": 0
+        },
+        {
+            "PropertyName": 12,
+            "Subtype": 0,
+            "CostTable": 4,
+            "CostValue": 3,
+            "Param1": 255,
+            "Param1Value": 0
+        },
+        {
+            "PropertyName": 39,
+            "Subtype": 0,
+            "CostTable": 2,
+            "CostValue": 1,
+            "Param1": 255,
+            "Param1Value": 0
+        }
+    ],
+
+    "_swReferences": [
+        "Sith (faction name)",
+        "Mandalorian Wars (event)",
+        "cortosis-weave (SW material)",
+        "dark side energy (Force concept)"
+    ],
+    "_testCommand": "giveitem zz_sw_sithdark_01"
+}

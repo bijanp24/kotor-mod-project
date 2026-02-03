@@ -1,0 +1,70 @@
+{
+  "_comment": [
+    "zz_m01aa_ifo.json",
+    "Engine Layer (MIT) -- Module info reference for zz_m01aa (The Derelict)",
+    "",
+    "This JSON documents the intended values for the binary .ifo (GFF) file.",
+    "The .ifo stores module-level metadata: the module identifier, entry point,",
+    "area list, and module-scope event scripts.",
+    "",
+    "Use Holocron Toolset or K-GFF to create the actual .ifo from these values."
+  ],
+
+  "structType": "IFO",
+  "fileVersion": "V3.2",
+
+  "moduleProperties": {
+    "Mod_ID": "zz_m01aa",
+    "Mod_Name": {
+      "_comment": "In final build, this will be a TLK StrRef.",
+      "value": "The Derelict"
+    },
+    "Mod_Tag": "zz_m01aa",
+    "Mod_Hak": "",
+    "Mod_Description": {
+      "value": "A derelict frigate adrift in space. Something still stirs within its hull."
+    },
+
+    "entryPosition": {
+      "_comment": "Matches the zz_wp_entry waypoint in the airlock room (m01aa_01a).",
+      "x": 2.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "entryDirection": {
+      "_comment": "Bearing in radians. 0.0 = facing +X direction (into the airlock, toward the cargo bay door).",
+      "bearing": 0.0
+    },
+
+    "areaList": [
+      {
+        "Area_Name": "zz_m01aa",
+        "_comment": "Single-area module. The area ResRef matches the module ResRef."
+      }
+    ],
+
+    "expansionPack": 0,
+    "_expansionNote": "0 = KOTOR 1 base game. No expansion required.",
+
+    "scripts": {
+      "Mod_OnAcquirItem": "",
+      "Mod_OnActvtItem": "",
+      "Mod_OnClientEntr": "zz_sw_enter_dera",
+      "Mod_OnClientLeav": "",
+      "Mod_OnHeartbeat": "",
+      "Mod_OnModLoad": "",
+      "Mod_OnModStart": "",
+      "Mod_OnPlrDeath": "",
+      "Mod_OnPlrDying": "",
+      "Mod_OnPlrLvlUp": "",
+      "Mod_OnPlrRest": "",
+      "Mod_OnSpawnBtnDn": "",
+      "Mod_OnUnAqreItem": "",
+      "Mod_OnUsrDefined": ""
+    },
+
+    "minPerHour": 2,
+    "startMovie": "",
+    "xpScale": 100
+  }
+}

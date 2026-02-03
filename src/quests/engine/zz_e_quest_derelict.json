@@ -1,0 +1,70 @@
+{
+    "_comment": "Engine Layer (MIT) -- Quest state machine design for The Derelict",
+    "_layer": "ENGINE",
+
+    "questTag": "zz_quest_derelict",
+    "globalVariable": "ZZ_DERA_STATE",
+    "description": "Explore a derelict vessel, deal with its guardian, and survive a pirate ambush.",
+
+    "states": {
+        "0": {
+            "name": "Not Started",
+            "description": "Player has not yet boarded the derelict."
+        },
+        "10": {
+            "name": "Discovery",
+            "description": "Player has boarded the derelict. Airlock entered.",
+            "trigger": "Module OnEnter (zz_sw_enter_dera)",
+            "journalEntry": 10
+        },
+        "20": {
+            "name": "Met Guardian",
+            "description": "Player has spoken to the guardian droid.",
+            "trigger": "Dialog action in guardian conversation",
+            "journalEntry": 20
+        },
+        "30": {
+            "name": "Gained Access",
+            "description": "Player gained access to cargo via trade, persuade, or combat.",
+            "trigger": "Dialog action (trade/persuade) or guardian death script",
+            "journalEntry": 30,
+            "paths": {
+                "trade": "Player paid credits to access cargo. Guardian alive, merchant available.",
+                "persuade": "Player convinced guardian to grant access. Guardian alive, merchant available.",
+                "combat": "Player killed guardian. No merchant, but full cargo access. Dark side shift.",
+                "security": "Player bypassed via Security skill check on hidden door directly.",
+                "computer": "Player used computer terminal to unlock hidden door."
+            }
+        },
+        "40": {
+            "name": "Pirate Ambush",
+            "description": "Pirates board the derelict. Combat encounter in cargo bay.",
+            "trigger": "Trigger zone in cargo bay (zz_sw_pirate_ambush)",
+            "journalEntry": 40,
+            "spawnData": {
+                "creatures": ["zz_e_pirate_01", "zz_e_pirate_01", "zz_e_pirate_02"],
+                "waypoints": ["zz_wp_pirate_01", "zz_wp_pirate_02", "zz_wp_pirate_03"],
+                "notes": "zz_e_pirate_02 is the leader, slightly tougher"
+            }
+        },
+        "50": {
+            "name": "Quest Complete",
+            "description": "Derelict fully explored. All pirates defeated. Player can return to Ebon Hawk.",
+            "trigger": "Last pirate killed OR player interacts with exit after clearing",
+            "journalEntry": 50,
+            "rewards": {
+                "xp": 500,
+                "items": "Loot from hidden chamber crates",
+                "alignment": "Varies by path taken"
+            }
+        }
+    },
+
+    "globalVariables": {
+        "ZZ_DERA_STATE": "Main quest progression (0-50)",
+        "ZZ_DERA_PATH": "Path taken: 1=trade, 2=persuade, 3=combat, 4=security, 5=computer",
+        "ZZ_DERA_GUARDIAN": "Guardian status: 0=alive, 1=dead",
+        "ZZ_DERA_PIRATES": "Pirates status: 0=not spawned, 1=spawned, 2=all dead",
+        "ZZ_DERA_HIDDEN": "Hidden chamber: 0=locked, 1=unlocked"
+    }
+}

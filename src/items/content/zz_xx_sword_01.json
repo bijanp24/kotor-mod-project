@@ -1,0 +1,20 @@
+{
+    "_comment": "Replacement IP Layer (MIT) -- Non-SW melee weapon",
+    "_layer": "CONTENT-XX",
+    "_replaces": "zz_sw_sithdark_01",
+    "_engineEquivalent": "zz_e_sword_01",
+
+    "TemplateResRef": "zz_xx_sword_01",
+    "Tag": "zz_xx_sword_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Reclaimer Commander's Edge"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "This hardweave blade was carried by a Reclaimer field commander during the Consolidation Wars. The edge maintains its molecular sharpness through embedded harmonic emitters, and the hilt bears kill-marks from a dozen contested salvage sites."
+    },
+
+    "_note": "Same stats as zz_e_sword_01. Only name and description differ.",
+    "_swReferences": "NONE -- all references use Drift setting terminology"
+}

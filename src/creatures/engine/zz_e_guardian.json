@@ -1,0 +1,56 @@
+{
+    "_comment": "Engine Layer (MIT) -- Guardian NPC stat block",
+    "_layer": "ENGINE",
+    "_resref": "zz_e_guardian",
+
+    "TemplateResRef": "zz_e_guardian",
+    "Tag": "zz_sw_guardian",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Guardian Unit"
+    },
+    "Description": "A military-grade sentry droid, heavily armed and armored.",
+
+    "Race": 5,
+    "_raceNote": "5 = Droid",
+    "Appearance_Type": 357,
+    "_appearanceNote": "357 = War Droid model. Check appearance.2da for exact row.",
+    "Gender": 0,
+    "_genderNote": "0 = Neutral/None (droid)",
+    "FactionID": 2,
+    "_factionNote": "2 = Friendly (becomes hostile via script if attacked)",
+
+    "HitPoints": 80,
+    "CurrentHitPoints": 80,
+    "MaxHitPoints": 80,
+    "ForcePoints": 0,
+
+    "Str": 16,
+    "Dex": 14,
+    "Con": 18,
+    "Int": 12,
+    "Wis": 10,
+    "Cha": 8,
+
+    "NaturalAC": 4,
+    "_acNote": "Tough droid plating",
+
+    "ClassList": [
+        {
+            "Class": 6,
+            "_classNote": "6 = Soldier",
+            "ClassLevel": 8
+        }
+    ],
+
+    "ScriptOnNotice": "zz_sw_guardian_ai",
+    "ScriptDialogue": "",
+    "Conversation": "zz_sw_dlg_guard",
+
+    "EquipList": {
+        "RightHand": "w_blaste_01",
+        "_rightHandNote": "Blaster pistol (vanilla item, placeholder)"
+    },
+
+    "_testCommand": "warp zz_m01aa then check cargo bay"
+}

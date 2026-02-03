@@ -1,0 +1,13 @@
+{
+    "_comment": "Replacement IP Layer (MIT) -- Non-SW pirate identity",
+    "_layer": "CONTENT-XX",
+    "_replaces": "zz_sw_pirate_01",
+    "_engineEquivalent": "zz_e_pirate_01",
+
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Syndicate Raider"
+    },
+
+    "_swReferences": "NONE"
+}

@@ -1,0 +1,27 @@
+{
+    "_comment": "Engine Layer (MIT) -- Keycard quest item for locked door puzzle",
+    "_resref": "zz_e_keycard_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_keycard_01",
+    "Tag": "zz_e_keycard_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Security Bypass Card"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "A military-grade security card that can override standard lock mechanisms. The holographic seal is still intact."
+    },
+    "BaseItem": 80,
+    "_baseItemNote": "80 = Misc/Quest item",
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 0,
+    "StackSize": 1,
+    "Plot": 1,
+    "_plotNote": "Plot=1 means item cannot be sold or dropped",
+
+    "_testCommand": "giveitem zz_e_keycard_01",
+    "_usage": "Found on guardian droid or in cargo crate. Opens zz_door_hidden."
+}

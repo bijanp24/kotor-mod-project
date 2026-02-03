@@ -1,0 +1,44 @@
+{
+    "_comment": "Engine Layer (MIT) -- Generic medium armor",
+    "_resref": "zz_e_armor_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_armor_01",
+    "Tag": "zz_e_armor_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Salvaged Composite Plating"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "Armor plates recovered from a derelict vessel, refitted into a wearable harness. The composite layers provide solid protection despite their age."
+    },
+    "BaseItem": 37,
+    "_baseItemNote": "37 = Medium Armor in baseitems.2da",
+    "ModelVariation": 3,
+    "TextureVariation": 1,
+    "Cost": 1200,
+    "StackSize": 1,
+    "Plot": 0,
+
+    "PropertiesList": [
+        {
+            "PropertyName": 3,
+            "_propertyNote": "3 = Defense Bonus",
+            "Subtype": 0,
+            "CostTable": 2,
+            "CostValue": 7,
+            "_costValueNote": "7 = Defense Bonus 7"
+        },
+        {
+            "PropertyName": 22,
+            "_propertyNote": "22 = Max Dexterity Bonus",
+            "Subtype": 0,
+            "CostTable": 25,
+            "CostValue": 3,
+            "_costValueNote": "3 = Max Dex +3"
+        }
+    ],
+
+    "_testCommand": "giveitem zz_e_armor_01"
+}

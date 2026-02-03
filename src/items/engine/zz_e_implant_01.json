@@ -1,0 +1,45 @@
+{
+    "_comment": "Engine Layer (MIT) -- Generic stat-boosting implant",
+    "_resref": "zz_e_implant_01",
+    "_layer": "ENGINE",
+
+    "TemplateResRef": "zz_e_implant_01",
+    "Tag": "zz_e_implant_01",
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Neural Interface Mk II"
+    },
+    "Description": {
+        "StringRef": -1,
+        "InlineText": "A cranial implant that enhances neural processing speed. Requires Implant Level 2 feat to equip. Boosts mental acuity and reaction time."
+    },
+    "BaseItem": 47,
+    "_baseItemNote": "47 = Implant in baseitems.2da",
+    "ModelVariation": 1,
+    "TextureVariation": 1,
+    "Cost": 2000,
+    "StackSize": 1,
+    "Plot": 0,
+
+    "PropertiesList": [
+        {
+            "PropertyName": 0,
+            "_propertyNote": "0 = Ability Bonus",
+            "Subtype": 3,
+            "_subtypeNote": "3 = Intelligence",
+            "CostTable": 1,
+            "CostValue": 2,
+            "_costValueNote": "+2 Intelligence"
+        },
+        {
+            "PropertyName": 0,
+            "Subtype": 4,
+            "_subtypeNote": "4 = Wisdom",
+            "CostTable": 1,
+            "CostValue": 1,
+            "_costValueNote": "+1 Wisdom"
+        }
+    ],
+
+    "_testCommand": "giveitem zz_e_implant_01"
+}

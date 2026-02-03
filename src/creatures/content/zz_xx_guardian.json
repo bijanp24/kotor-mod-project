@@ -1,0 +1,17 @@
+{
+    "_comment": "Replacement IP Layer (MIT) -- Non-SW guardian NPC identity",
+    "_layer": "CONTENT-XX",
+    "_replaces": "zz_sw_guardian",
+    "_engineEquivalent": "zz_e_guardian",
+
+    "LocalizedName": {
+        "StringRef": -1,
+        "InlineText": "Guardian Unit PV-7"
+    },
+    "Description": "An Old Compact military automaton, still executing its last standing orders to protect the ship's cargo stores.",
+
+    "Conversation": "zz_xx_dlg_guard",
+    "ScriptOnNotice": "zz_xx_guardian_ai",
+
+    "_swReferences": "NONE"
+}
