@@ -73,6 +73,14 @@ kotor-mod-project/
   assets/blender/         # Blender projects (Phase 6+)
 ```
 
+## Docs
+
+- `docs/getting-started.md` -- End-to-end setup + first item/script
+- `docs/architecture.md` -- System overview and IP/content separation
+- `docs/scenario-guide.md` -- How to build a new scenario module
+- `docs/class-progression.md` -- How to change classes and level progression
+- `docs/2da-editing.md` -- How to edit and distribute 2DA tables
+
 ## Tool Setup
 
 Install these to `C:\KotOR-Tools\`:

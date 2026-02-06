@@ -42,7 +42,7 @@ int zz_GiveItemIfLevel(string sResRef, int nMinLevel, int nStackSize = 1)
     return FALSE;
 }
 
-// Check if the player has a specific item (by ResRef tag).
+// Check if the player has a specific item by Tag (not ResRef).
 int zz_HasItem(string sItemTag);
 int zz_HasItem(string sItemTag)
 {
@@ -98,14 +98,11 @@ void zz_AlignmentShift(int nShift);
 void zz_AlignmentShift(int nShift)
 {
     object oPC = GetFirstPC();
+    if (nShift == 0)
+        return;
+
     if (nShift > 0)
-    {
-        AddBonusForcePoints(oPC, 0);  // placeholder: KOTOR uses direct alignment
-        // KOTOR alignment: use GiveLightSidePoints / GiveDarkSidePoints
-        // These are engine functions available in K1
-    }
-    // Note: actual K1 alignment shifts are done via
-    // AdjustAlignment(oPC, ALIGNMENT_LIGHT_SIDE/DARK_SIDE, nAmount)
-    // but the exact function name varies. Use the dialog-based approach
-    // or direct GFF node properties for reliable alignment shifts.
+        AdjustAlignment(oPC, ALIGNMENT_LIGHT_SIDE, nShift);
+    else
+        AdjustAlignment(oPC, ALIGNMENT_DARK_SIDE, -nShift);
 }

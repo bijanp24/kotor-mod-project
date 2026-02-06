@@ -13,12 +13,13 @@ CONFIG_EXAMPLE_PATH = REPO_ROOT / "scripts" / "kotor_config.example.json"
 
 
 def load_config() -> dict:
-    if CONFIG_PATH.exists():
-        data = json.loads(CONFIG_PATH.read_text())
-        data["_config_path"] = str(CONFIG_PATH)
-        return data
-    data = json.loads(CONFIG_EXAMPLE_PATH.read_text())
-    data["_config_path"] = str(CONFIG_EXAMPLE_PATH)
+    if not CONFIG_PATH.exists():
+        raise SystemExit(
+            f"Missing config: {CONFIG_PATH}. "
+            "Copy scripts/kotor_config.example.json to scripts/kotor_config.json and edit paths."
+        )
+    data = json.loads(CONFIG_PATH.read_text())
+    data["_config_path"] = str(CONFIG_PATH)
     return data
 
 

@@ -16,10 +16,7 @@ void zz_LockDoor(string sDoorTag, int nLockDC = 0)
     }
 
     SetLocked(oDoor, TRUE);
-    if (nLockDC > 0)
-    {
-        SetLockUnlockDC(oDoor, nLockDC);
-    }
+    SetLockUnlockDC(oDoor, nLockDC);
 }
 
 // Unlock a door by tag, optionally opening it.
@@ -73,10 +70,7 @@ void zz_SealDoor(string sDoorTag, int nLockDC = 0)
     AssignCommand(oDoor, ActionCloseDoor(oDoor));
     // Delay the lock slightly to let the close animation finish
     DelayCommand(1.0, SetLocked(oDoor, TRUE));
-    if (nLockDC > 0)
-    {
-        DelayCommand(1.0, SetLockUnlockDC(oDoor, nLockDC));
-    }
+    DelayCommand(1.0, SetLockUnlockDC(oDoor, nLockDC));
 }
 
 // Set a door to require a key item to open.
