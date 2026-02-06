@@ -28,3 +28,6 @@ desktop.ini
 
 # KOTOR save files
 *.sav
+
+# Local KOTOR config (user-specific)
+scripts/kotor_config.json

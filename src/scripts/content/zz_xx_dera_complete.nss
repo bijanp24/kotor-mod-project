@@ -2,6 +2,7 @@
 // Replacement IP Layer (MIT) -- Quest completion script (non-SW version)
 
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 
 void main()
 {

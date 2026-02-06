@@ -7,6 +7,7 @@
 // Attach to the module's OnEnter event in the .ifo file.
 
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 
 void main()
 {

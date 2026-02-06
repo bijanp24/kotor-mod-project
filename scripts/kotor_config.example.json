@@ -1,0 +1,23 @@
+{
+  "active_profile": "macos",
+  "profiles": {
+    "windows": {
+      "game_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\swkotor",
+      "override_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\swkotor\\Override",
+      "modules_dir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\swkotor\\Modules",
+      "tools_dir": "C:\\KotOR-Tools"
+    },
+    "macos": {
+      "game_dir": "/Users/bijanpourazari/Library/Application Support/Knights of the Old Republic",
+      "override_dir": "/Users/bijanpourazari/Library/Application Support/Knights of the Old Republic/Override",
+      "modules_dir": "/Users/bijanpourazari/Library/Application Support/Knights of the Old Republic/Modules",
+      "tools_dir": ""
+    },
+    "linux": {
+      "game_dir": "~/.local/share/aspyr-media/KOTOR",
+      "override_dir": "~/.local/share/aspyr-media/KOTOR/Override",
+      "modules_dir": "~/.local/share/aspyr-media/KOTOR/Modules",
+      "tools_dir": ""
+    }
+  }
+}

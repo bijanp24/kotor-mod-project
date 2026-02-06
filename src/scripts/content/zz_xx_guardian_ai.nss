@@ -3,6 +3,7 @@
 // Identical logic to zz_sw_guardian_ai.nss but uses non-SW dialog.
 
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 
 void main()
 {

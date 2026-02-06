@@ -7,6 +7,7 @@
 // Attach to the guardian droid creature's OnPerception event.
 
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 
 void main()
 {

@@ -1,6 +1,8 @@
 // zz_e_pirate_death.nss
 // Engine Layer (MIT) -- Pirate OnDeath script
-// Checks if all pirates are dead; if so, advances quest and unlocks doors.
+// Checks if any hostile creatures remain; if none, advances quest and unlocks
+// doors. Uses faction/hostility checks instead of hardcoded tags so this works
+// regardless of which content layer (SW or XX) spawned the pirates.
 
 #include "zz_e_util_globals"
 #include "zz_e_util_door"
@@ -8,40 +10,36 @@
 
 void main()
 {
-    // Check if any pirates remain alive
-    int bAllDead = TRUE;
-    object oPirate;
+    object oPC = GetFirstPC();
 
-    // Check for pirate_01 tagged creatures
+    // Check if any hostile creatures remain alive in the area.
+    // GetNearestCreature searches outward from the PC; we check up to 10
+    // nearby hostiles to be safe.
+    int bHostilesRemain = FALSE;
     int i;
-    for (i = 0; i < 3; i++)
+    for (i = 1; i <= 10; i++)
     {
-        oPirate = GetObjectByTag("zz_e_pirate_01", i);
-        if (GetIsObjectValid(oPirate) && !GetIsDead(oPirate) && oPirate != OBJECT_SELF)
+        object oHostile = GetNearestCreature(
+            CREATURE_TYPE_REPUTATION, REPUTATION_TYPE_ENEMY,
+            oPC, i);
+        if (!GetIsObjectValid(oHostile))
+            break;  // No more hostiles found
+        if (!GetIsDead(oHostile))
         {
-            bAllDead = FALSE;
+            bHostilesRemain = TRUE;
             break;
         }
     }
 
-    // Also check pirate leader
-    if (bAllDead)
+    if (!bHostilesRemain)
     {
-        oPirate = GetObjectByTag("zz_e_pirate_02");
-        if (GetIsObjectValid(oPirate) && !GetIsDead(oPirate) && oPirate != OBJECT_SELF)
-        {
-            bAllDead = FALSE;
-        }
-    }
-
-    if (bAllDead)
-    {
-        // All pirates eliminated
+        // All hostiles eliminated
         zz_SetGlobal("ZZ_DERA_PIRATES", 2);
 
-        // Unlock doors that were sealed during ambush
+        // Unlock the doors that were sealed during the ambush.
+        // These tags must match zz_m01aa_git.json and the ambush scripts.
         zz_UnlockDoor("zz_door_cargo", TRUE);
-        zz_UnlockDoor("zz_door_exit_seal", TRUE);
+        zz_UnlockDoor("zz_door_exit", TRUE);
 
         // Advance quest to complete if already past state 40
         if (GetGlobalNumber("ZZ_DERA_STATE") >= 40)
@@ -49,11 +47,10 @@ void main()
             zz_AddJournalIfBefore("zz_quest_derelict", 50, "ZZ_DERA_STATE");
 
             // Give XP reward
-            object oPC = GetFirstPC();
             GiveXPToCreature(oPC, 500);
 
             // Floating text confirmation
-            FloatingTextStringOnCreature("Quest Updated: The Derelict", oPC, FALSE);
+            FloatingTextStringOnCreature("Quest Complete", oPC, FALSE);
         }
     }
 }

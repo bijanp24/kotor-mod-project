@@ -4,7 +4,7 @@
     "_resref": "zz_e_guardian",
 
     "TemplateResRef": "zz_e_guardian",
-    "Tag": "zz_sw_guardian",
+    "Tag": "zz_e_guardian",
     "LocalizedName": {
         "StringRef": -1,
         "InlineText": "Guardian Unit"

@@ -9,6 +9,7 @@
 //   - A placeable OnUsed (e.g., final objective interaction)
 
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 #include "zz_e_util_give"
 
 void main()

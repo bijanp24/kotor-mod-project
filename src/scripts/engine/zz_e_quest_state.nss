@@ -7,10 +7,6 @@
 #include "zz_e_util_globals"
 #include "zz_e_util_journal"
 
-// The global variable name for the Derelict quest.
-// Content scripts should use this constant rather than hardcoding the string.
-string ZZ_QUEST_DERELICT = "ZZ_DERA_STATE";
-
 // Get the current state of a quest.
 // sQuestVar -- global variable name tracking quest state
 // Returns the current quest state integer.

@@ -1,10 +1,12 @@
 // zz_e_act_quest_adv.nss
 // Engine Layer (MIT) -- Dialog action: advance quest state
-// Advances the quest to a target state read from the caller's local number.
+// Advances the quest to a target state read from the caller's local variables.
 //
 // Usage in dialog (.dlg) editor:
 //   Set this script as the "Script" action on a dialog node.
 //   On the dialog node owner (the NPC), set:
+//     LocalString 0 = the global variable name tracking quest state
+//     LocalString 1 = the quest tag for journal entries (or "" to skip)
 //     LocalNumber 0 = the current (expected) quest state
 //     LocalNumber 1 = the target quest state to advance to
 //
@@ -15,14 +17,19 @@
 
 void main()
 {
-    int nExpected = GetLocalNumber(OBJECT_SELF, 0);
-    int nTarget   = GetLocalNumber(OBJECT_SELF, 1);
+    string sQuestVar = GetLocalString(OBJECT_SELF, 0);
+    string sQuestTag = GetLocalString(OBJECT_SELF, 1);
+    int nExpected    = GetLocalNumber(OBJECT_SELF, 0);
+    int nTarget      = GetLocalNumber(OBJECT_SELF, 1);
 
-    // Use the quest variable constant from zz_e_quest_state
-    string sQuestVar = ZZ_QUEST_DERELICT;
+    if (sQuestVar == "")
+    {
+        SendMessageToPC(GetFirstPC(),
+            "[zz_act_quest_adv] ERROR: no quest variable set on LocalString 0.");
+        return;
+    }
 
-    int bSuccess = zz_QuestAdvance(sQuestVar, nExpected, nTarget,
-                                   "zz_quest_dera");
+    int bSuccess = zz_QuestAdvance(sQuestVar, nExpected, nTarget, sQuestTag);
 
     if (!bSuccess)
     {

@@ -79,16 +79,23 @@ void zz_SealDoor(string sDoorTag, int nLockDC = 0)
     }
 }
 
-// Set a door to require a key item (ResRef) to open.
-void zz_SetDoorKeyRequired(string sDoorTag, string sKeyResRef);
-void zz_SetDoorKeyRequired(string sDoorTag, string sKeyResRef)
+// Set a door to require a key item to open.
+// sKeyTag -- the Tag of the key item the player must possess.
+// NOTE: KOTOR's SetKeyTag() is unavailable at runtime. The key tag must be
+// set in the door's .utd blueprint via K-GFF (KeyName field). This function
+// locks the door and sets feedback text; pair it with a blueprint that has
+// the KeyName and KeyRequired fields configured.
+void zz_SetDoorKeyRequired(string sDoorTag, string sKeyTag);
+void zz_SetDoorKeyRequired(string sDoorTag, string sKeyTag)
 {
     object oDoor = GetObjectByTag(sDoorTag);
     if (!GetIsObjectValid(oDoor))
         return;
 
     SetLocked(oDoor, TRUE);
-    SetKeyRequiredFeedbackMessage(oDoor, "This door requires a special key.");
+    SetLockKeyRequired(oDoor, TRUE);
+    SetKeyRequiredFeedbackMessage(oDoor,
+        "This door requires a key. [" + sKeyTag + "]");
 }
 
 // Transition door script: warp player to a module.

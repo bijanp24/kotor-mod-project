@@ -10,6 +10,7 @@
 #include "zz_e_util_check"
 #include "zz_e_util_door"
 #include "zz_e_quest_state"
+#include "zz_e_const_dera"
 
 void main()
 {

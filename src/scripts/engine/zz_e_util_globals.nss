@@ -4,17 +4,14 @@
 
 // ---- Global Numeric Variables (persistent across saves) ----
 
-// Get a global number, returning nDefault if not yet set.
-int zz_GetGlobal(string sName, int nDefault = 0);
-int zz_GetGlobal(string sName, int nDefault = 0)
+// Get a global number. Returns the stored value (0 if never set).
+// Note: KOTOR globals default to 0; there is no way to distinguish "not set"
+// from "explicitly set to 0". Callers that need a sentinel should use a
+// dedicated "initialized" boolean global.
+int zz_GetGlobal(string sName);
+int zz_GetGlobal(string sName)
 {
-    int nVal = GetGlobalNumber(sName);
-    // KOTOR globals default to 0 if never set, so we can't distinguish
-    // "not set" from "set to 0". Caller should use nDefault = -1 sentinel
-    // if 0 is a valid state.
-    if (nVal == 0 && nDefault != 0)
-        return nDefault;
-    return nVal;
+    return GetGlobalNumber(sName);
 }
 
 // Set a global number.
