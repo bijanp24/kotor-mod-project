@@ -2,6 +2,22 @@
 
 A modding framework for **Star Wars: Knights of the Old Republic** (KOTOR 1) with strict IP/content separation, designed to produce a DLC-style scenario mod and eventually pivot the engine-layer code into a standalone MIT-licensed open-source project.
 
+## Project Status
+
+**Current Phase:** Design complete, ready for build phase
+
+- ✅ 40 NWScript source files (engine utilities + content scripts)
+- ✅ JSON blueprints for all items, creatures, dialogs, and areas
+- ✅ Comprehensive documentation and guides
+- ✅ Build automation scripts
+- ⏳ Script compilation (requires nwnnsscomp installation)
+- ⏳ Binary GFF asset generation (.uti, .utc, .dlg files)
+- ⏳ Module packaging (zz_m01aa.mod)
+- ⏳ 3D assets (using vanilla geometry as placeholder)
+- ⏳ TSLPatcher installer configuration
+
+**Next Step:** Install nwnnsscomp compiler and run `python scripts/kotor_compile.py`
+
 ## Quick Start
 
 ### Prerequisites
@@ -163,12 +179,26 @@ Items are defined as JSON blueprints in `src/items/`. Use K-GFF or Holocron Tool
 
 ## Build Pipeline
 
+### Quick Start
+
+```bash
+# 1. Compile all scripts
+python scripts/kotor_compile.py
+
+# 2. Sync to game (requires kotor_config.json)
+python scripts/kotor_sync.py
+```
+
+### Full Pipeline
+
 1. Write `.nss` scripts in `src/scripts/`
-2. Compile to `.ncs` with `nwnnsscomp` → output to `build/`
+2. Compile to `.ncs` with `python scripts/kotor_compile.py` → output to `build/`
 3. Create/edit GFF resources (`.uti`, `.utc`, `.dlg`, etc.) with K-GFF or Holocron Toolset using JSON blueprints as reference
 4. Package module with ERFEdit → `build/zz_m01aa.mod`
 5. Build TSLPatcher installer in `dist/tslpatchdata/`
 6. Test: copy to KOTOR `Override/modules` folder, launch game
+
+See `docs/build-guide.md` for detailed instructions.
 
 ## Testing
 
