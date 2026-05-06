@@ -92,6 +92,7 @@ kotor-mod-project/
 ## Docs
 
 - `docs/getting-started.md` -- End-to-end setup + first item/script
+- `docs/writer-campaign-guide.md` -- Verbose writer-first guide (D20/campaign design framing, minimal coding assumptions)
 - `docs/architecture.md` -- System overview and IP/content separation
 - `docs/scenario-guide.md` -- How to build a new scenario module
 - `docs/class-progression.md` -- How to change classes and level progression
